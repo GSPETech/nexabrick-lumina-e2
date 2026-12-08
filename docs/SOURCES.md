@@ -1,0 +1,66 @@
+# Sources — RendrPixel IE-2
+
+Research captured: 2026-12-08.
+
+## Product module
+
+1. **ProtoSupplies Ethernet Module W5500** — exact module reference supplied by user; retailer description, dimensions, supply claims, interface, feature list, limitations, and evaluation notes.
+   - https://protosupplies.com/product/ethernet-module-w5500/
+   - Evidence class: exact retailer listing; physical variant must still be measured.
+
+## WIZnet primary sources
+
+2. **W5500 overview** — TCP/IP offload, 8 sockets, 32 KB memory, 10/100 PHY, SPI, protocols, reference schematics, official drivers.
+   - https://docs.wiznet.io/Product/Chip/Ethernet/W5500
+   - Evidence class: manufacturer documentation.
+
+3. **W5500 datasheet v1.1.0** — electrical limits, SPI timing, reset timing, pins, power, PHY and protocol behavior.
+   - https://docs.wiznet.io/assets/files/W5500_ds_v110e-226ffec190c588b69f88d629789585e1.pdf
+   - Evidence class: manufacturer datasheet.
+
+4. **WIZnet hardware design guide** — placement, MDI routing, chassis/system ground, power filtering, 3.3 V regulator, ESD/EMI guidance.
+   - https://docs.wiznet.io/Design-Guide/hardware_design_guide
+   - Evidence class: manufacturer design guide.
+
+5. **WIZnet WIZ_Ethernet_Library** — official Arduino Ethernet library with W5500 support.
+   - https://github.com/Wiznet/WIZ_Ethernet_Library
+   - Evidence class: manufacturer GitHub repository.
+
+6. **WIZnet ioLibrary_Driver** — MCU-independent driver for W5500 family.
+   - https://github.com/Wiznet/ioLibrary_Driver
+   - Evidence class: manufacturer GitHub repository.
+
+7. **W5500-io pin information** — official module-level SPI, reset, interrupt, power, and link pins; used as a reference, not assumed identical to ProtoSupplies clone.
+   - https://docs.wiznet.io/Product/ioModule/W5500-io
+   - Evidence class: manufacturer module documentation.
+
+## WLED / firmware
+
+8. **WLED issue #5478** — upstream WLED normal build does not support W5500; WLED-MM branch suggested.
+   - https://github.com/wled/WLED/issues/5478
+   - Evidence class: upstream project issue.
+
+9. **WLED-MM PR #320** — W5500 support for boards through ETHClass2, configurable SPI/CS/INT/RST pins, and bring-up examples.
+   - https://github.com/MoonModules/WLED-MM/pull/320
+   - Evidence class: open pull request; not upstream stable release.
+
+10. **WLED Home Assistant integration** — JSON API, WebSocket, segments, effects, presets, and custom-build limitations.
+    - https://www.home-assistant.io/integrations/wled/
+    - Evidence class: official Home Assistant documentation.
+
+11. **WLED compatible LED strips** — digital/analog distinction, supported chipsets, voltage/grouping behavior.
+    - https://kno.wled.ge/basics/compatible-led-strips/
+    - Evidence class: WLED project documentation.
+
+## Secondary pinout reference
+
+12. **Generic W5500 module pinout and ESP32 SPI example** — useful for identifying common 2×5 module conventions; not authoritative for the ProtoSupplies sample.
+    - https://www.tinkered.ai/components/w5500-ethernet
+    - Evidence class: secondary technical reference; verify against physical board.
+
+## Evidence limits
+
+- ProtoSupplies exact module pin order and 5 V regulator topology are not sufficiently documented on the listing.
+- WLED-MM W5500 support is not upstream stable WLED.
+- No independent thermal, EMC, or long-duration W5500/WLED test was performed here.
+- No fabrication or regulatory approval is implied.
