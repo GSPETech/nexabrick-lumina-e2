@@ -1,4 +1,5 @@
 # RendrPixel IE-2 — Pin Map
+# Nexabrick Lumina-E2 — Pin Map
 
 Status: **proposed. Verify against physical ProtoSupplies module before footprint freeze.**
 

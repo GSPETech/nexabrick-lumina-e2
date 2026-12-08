@@ -1,4 +1,5 @@
 # Sources — RendrPixel IE-2
+# Sources — Nexabrick Lumina-E2
 
 Research captured: 2026-12-08.
 

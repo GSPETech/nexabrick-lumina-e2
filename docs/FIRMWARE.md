@@ -1,4 +1,5 @@
 # Firmware Strategy — RendrPixel IE-2
+# Firmware Strategy — Nexabrick Lumina-E2
 
 ## Decision
 
@@ -14,6 +15,7 @@ Use a pinned WLED-MM/custom WLED build. Do not depend on stock upstream WLED unt
 
 ```text
 Board name: RendrPixel_W5500_D2E
+Board name: Nexabrick_Lumina_E2
 MCU: ESP32-WROOM-32E class
 Ethernet: W5500 over SPI
 SCLK: GPIO18

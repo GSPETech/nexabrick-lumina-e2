@@ -1,4 +1,5 @@
 # RendrPixel IE-2
+# Nexabrick Lumina-E2
 
 Industrial Ethernet dual-output WLED pixel controller.
 
@@ -15,6 +16,7 @@ Repo ini dibuat khusus untuk satu produk. Ethernet memakai modul W5500 eksternal
 ## Nama produk
 
 **RendrPixel IE-2**
+**Nexabrick Lumina-E2**
 
 - `IE` = Industrial Ethernet.
 - `2` = dua output LED digital.

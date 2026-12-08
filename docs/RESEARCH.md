@@ -1,4 +1,5 @@
 # RendrPixel IE-2 — Deep Research
+# Nexabrick Lumina-E2 — Deep Research
 
 ## 1. Scope
 
@@ -127,6 +128,7 @@ WLED-MM mendukung configurable W5500 pins pada PR #320. Nilai final harus sama p
 ## 7. LED controller power path
 
 Produk acuan memiliki input 5/12/24 V, 15 A total, 10 A/channel. RendrPixel tidak boleh langsung mengklaim angka itu tanpa derating.
+Produk acuan memiliki input 5/12/24 V, 15 A total, 10 A/channel. Nexabrick Lumina-E2 tidak boleh langsung mengklaim angka itu tanpa derating.
 
 | LED rail | 10 A/channel | 15 A total |
 |---:|---:|---:|
@@ -189,6 +191,7 @@ Untuk bring-up awal, matikan Wi-Fi dan gunakan Ethernet saja. Setelah stabil, ba
 1. Fork/lock WLED-MM atau custom WLED fork.
 2. Pin exact source commit dan framework version.
 3. Add board profile `RendrPixel_W5500_D2E`.
+3. Add board profile `Nexabrick_Lumina_E2`.
 4. Define SPI pins and W5500 CS/INT/RST.
 5. Keep WLED JSON API, WebSocket, UDP, presets, segments, and Home Assistant behavior.
 6. Provide USB recovery and factory image.
