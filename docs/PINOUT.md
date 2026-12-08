@@ -8,16 +8,17 @@ Status: **proposed. Verify against physical ProtoSupplies module before footprin
 | GPIO | Net | Connected to | Type | Notes |
 |---:|---|---|---|---|
 | 4 | LED_DATA1 | AHCT buffer 1 | output | addressable LED output 1 |
-| 13 | FUNCTION_BTN | button to GND | input | defined pull-up; long press is firmware |
-| 15 | MIC_PDM_CLK | PDM microphone clock | output | keep away from SPI/power switching |
+| 13 | AUX_GPIO | optional expansion | bidirectional | reserve; protect before external exposure |
 | 16 | LED_DATA2 | AHCT buffer 2 | output | addressable LED output 2 |
+| 17 | LED_DATA3 | AHCT buffer 3 | output | addressable LED output 3 |
 | 18 | ETH_SCLK | W5500 SCLK | output | VSPI clock; start 20–33 MHz |
 | 19 | ETH_MISO | W5500 MISO | input | VSPI MISO |
 | 21 | ETH_CS | W5500 SCS/CS | output | add defined high state; no external boot conflict |
 | 23 | ETH_MOSI | W5500 MOSI | output | VSPI MOSI |
+| 25 | RS485_DE_RE | isolated RS485 driver | output | combined direction control |
 | 27 | ETH_RST | W5500 RSTn | output | active low; hold low during reset |
-| 32 | MIC_PDM_DATA | PDM microphone data | input | AudioReactive candidate |
-| 33 | RELAY_CTRL | relay/high-side driver | output | verify no usermod conflict |
+| 32 | RS485_TX | isolated RS485 transceiver | output | UART transmit |
+| 33 | RS485_RX | isolated RS485 transceiver | input | UART receive |
 | 34 | ETH_INT | W5500 INTn | input | input-only GPIO; active low |
 
 ## 2. W5500 module interface
@@ -43,6 +44,7 @@ The ProtoSupplies page does not publish a reliable pin-by-pin drawing. The follo
 ```text
 LED_OUT1: LED_OUT1_V+ / LED_DATA1_5V / GND
 LED_OUT2: LED_OUT2_V+ / LED_DATA2_5V / GND
+LED_OUT3: LED_OUT3_V+ / LED_DATA3_5V / GND
 ```
 
 Place series resistor after AHCT buffer, before connector. Keep the connector silkscreen explicit: `V+`, `D`, `GND`.
@@ -55,6 +57,7 @@ VIN_PROTECTED  after input fuse and reverse-polarity protection
 LED_BUS        protected LED rail
 LED_OUT1_V+    output fuse 1
 LED_OUT2_V+    output fuse 2
+LED_OUT3_V+    output fuse 3
 +3V3           logic and W5500 rail
 USB_VBUS       USB-C 5 V
 GND_POWER      high-current return
@@ -82,6 +85,7 @@ spi_int = 34
 spi_rst = 27
 led_data_1 = 4
 led_data_2 = 16
+led_data_3 = 17
 ```
 
 These values must be stored in the WLED-MM/custom board profile and tested after every firmware update.

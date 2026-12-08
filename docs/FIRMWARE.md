@@ -26,9 +26,10 @@ INT: GPIO34
 RST: GPIO27
 LED data 1: GPIO4
 LED data 2: GPIO16
-PDM mic data: GPIO32
-PDM mic clock: GPIO15
-Relay control: GPIO33
+LED data 3: GPIO17
+RS485 TX: GPIO32
+RS485 RX: GPIO33
+RS485 DE/RE: GPIO25
 ```
 
 ## Bring-up order

@@ -1,7 +1,7 @@
 # RendrPixel IE-2
 # Nexabrick Lumina-E2
 
-Industrial Ethernet dual-output WLED pixel controller.
+Industrial Ethernet three-output WLED pixel controller.
 
 ## Status
 
@@ -18,9 +18,9 @@ Repo ini dibuat khusus untuk satu produk. Ethernet memakai modul W5500 eksternal
 **RendrPixel IE-2**
 **Nexabrick Lumina-E2**
 
-- `IE` = Industrial Ethernet.
-- `2` = dua output LED digital.
-- W5500 = implementasi Ethernet V1, bukan nama produk.
+- `Lumina` = lighting product family.
+- `E2` = Ethernet controller generation.
+- `3` = tiga output LED digital independen.
 
 ## Mengapa W5500
 
@@ -31,18 +31,17 @@ Trade-off penting: **WLED stable upstream belum mendukung W5500 secara langsung.
 ## Target V1
 
 - ESP32-WROOM-32E class module
-- 2 output addressable LED
+- 3 output addressable LED
 - LED rail 5/12/24 V DC
-- Target 15 A total, 10 A/channel setelah thermal/connector validation
+- Target 15 A total, 5 A/output after thermal/connector validation
 - 74AHCT-class 5 V data level shifter
 - ProtoSupplies/WIZ550io-style W5500 module
 - SPI Ethernet 10/100 Mbps
 - Wi-Fi 2.4 GHz
 - USB-C UART/programming
-- PDM microphone
-- Function button dan DIY GPIO
-- Relay atau high-side power-cut stage
-- Input fuse dan fuse per LED output
+- Isolated RS485 half-duplex
+- Function button/DIY GPIO only if pin budget remains after RS485
+- Input fuse dan three per-output fuses
 
 ## Struktur
 
@@ -53,6 +52,7 @@ Trade-off penting: **WLED stable upstream belum mendukung W5500 secara langsung.
 - `docs/VALIDATION_PLAN.md` — gate prototype dan acceptance tests.
 - `docs/SOURCES.md` — sumber primer dan batas evidence.
 - `docs/REFERENCE_WAVESHARE_RS485_WLED.md` — research comparison against Waveshare ESP32-S3-RS485-WLED.
+- `docs/PCB_DESIGN_BRIEF.md` — proposed ESP32/W5500/RS485/three-output PCB architecture.
 - `hardware/README.md` — status schematic/layout dan aturan hardware.
 
 ## Block diagram
@@ -63,14 +63,17 @@ flowchart LR
     PROT --> LEDBUS[LED power bus]
     LEDBUS --> F1[Output fuse 1]
     LEDBUS --> F2[Output fuse 2]
+    LEDBUS --> F3[Output fuse 3]
     F1 --> LED1[Addressable strip 1]
     F2 --> LED2[Addressable strip 2]
+    F3 --> LED3[Addressable strip 3]
     PROT --> REG[3V3 regulator]
     REG --> ESP[ESP32 + WLED-MM]
     REG --> W5500[W5500 SPI module]
     ESP --> LS[74AHCT level shifter]
     LS --> LED1
     LS --> LED2
+    LS --> LED3
     ESP <-->|SPI + CS/INT/RST| W5500
 ```
 

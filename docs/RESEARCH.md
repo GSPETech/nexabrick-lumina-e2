@@ -109,10 +109,10 @@ Usulan V1:
 | W5500 RST | 27 |
 | LED DATA1 | 4 |
 | LED DATA2 | 16 |
-| Function button | 13 |
-| PDM mic DATA | 32 |
-| PDM mic CLOCK | 15 |
-| Relay/high-side control | 33 |
+| LED DATA3 | 17 |
+| RS485 TX | 32 |
+| RS485 RX | 33 |
+| RS485 DE/RE | 25 |
 
 Alasan:
 
@@ -121,29 +121,28 @@ Alasan:
 - INT GPIO34 adalah input-only dan cocok untuk interrupt.
 - RST GPIO27 dapat menjadi output.
 - LED data tidak memakai SPI pins.
-- GPIO4/16 dipilih untuk LED data agar tidak memakai GPIO2 boot strap.
+- GPIO4/16/17 dipilih untuk tiga LED data agar tidak memakai GPIO2 boot strap.
 
 WLED-MM mendukung configurable W5500 pins pada PR #320. Nilai final harus sama persis antara schematic dan firmware board definition.
 
 ## 7. LED controller power path
 
 Produk acuan memiliki input 5/12/24 V, 15 A total, 10 A/channel. RendrPixel tidak boleh langsung mengklaim angka itu tanpa derating.
-Produk acuan memiliki input 5/12/24 V, 15 A total, 10 A/channel. Nexabrick Lumina-E2 tidak boleh langsung mengklaim angka itu tanpa derating.
+Produk acuan memiliki input 5/12/24 V. Nexabrick Lumina-E2 menargetkan 5 A/output dan 15 A total; qualification awal dibatasi 8 A total.
 
-| LED rail | 10 A/channel | 15 A total |
+| LED rail | 5 A/output | 15 A total |
 |---:|---:|---:|
-| 5 V | 50 W | 75 W |
-| 12 V | 120 W | 180 W |
-| 24 V | 240 W | 360 W |
+| 5 V | 25 W | 75 W |
+| 12 V | 60 W | 180 W |
+| 24 V | 120 W | 360 W |
 
 Architecture:
 
-```text
 VIN -> input fuse -> reverse polarity/TVS -> LED bus
                                         -> output fuse 1 -> LED1 V+
                                         -> output fuse 2 -> LED2 V+
+                                        -> output fuse 3 -> LED3 V+
 VIN -> wide-input buck -> 3V3 logic rail
-```
 
 Tambahkan level shifter 74AHCT125/245 karena ESP32 output 3.3 V tidak selalu cukup untuk data LED yang jauh atau strip 5/12/24 V.
 

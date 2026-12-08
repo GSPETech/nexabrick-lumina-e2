@@ -59,21 +59,33 @@ Record rail voltage, ripple, current, SPI clock, and reset timing.
 - [ ] UDP sync tested separately.
 - [ ] Recovery via USB-C works.
 
-## Gate 4 — LED output
+## Gate 4 — RS485
+
+- [ ] Isolated transceiver supply and barrier verified.
+- [ ] A/B polarity verified.
+- [ ] 120 Ω termination selectable and measured.
+- [ ] TVS protection and common-mode limits reviewed.
+- [ ] UART TX/RX/DE-RE pin map matches firmware.
+- [ ] Loopback passes with termination enabled/disabled as appropriate.
+- [ ] Selected protocol passes with a real peer.
+- [ ] Bus recovery after cable reconnect and node power cycle.
+
+## Gate 5 — LED output
 
 Test independently:
 
 - [ ] WS2812B at 5 V.
 - [ ] SK6812 at selected voltage.
 - [ ] WS2811/WS2815 at 12 V if required.
-- [ ] DATA1 and DATA2 separately.
+- [ ] DATA1, DATA2, and DATA3 independently.
+- [ ] Requested WS2805/WS2811F/WS2814A/SM16703/SM16703SP3/FL19038/FW1935/UCS2903B profiles on real strips.
 - [ ] Level-shifted output amplitude and edge quality.
 - [ ] Reset with strip connected/disconnected.
 - [ ] Long data cable and power injection.
 - [ ] Current limiter under full white.
 - [ ] No flicker during Ethernet bursts.
 
-## Gate 5 — Power and thermal
+## Gate 6 — Power and thermal
 
 Use electronic loads or controlled LED loads.
 
@@ -93,7 +105,7 @@ Use electronic loads or controlled LED loads.
 
 Define numeric pass limits before test execution.
 
-## Gate 6 — EMC and fault behavior
+## Gate 7 — EMC and fault behavior
 
 - [ ] SPI ringing checked with scope.
 - [ ] W5500 link stability near buck inductor and LED wiring.
@@ -105,7 +117,7 @@ Define numeric pass limits before test execution.
 - [ ] GPIO expansion cannot inject VIN/mains.
 - [ ] Relay default state safe after ESP32 reset.
 
-## Gate 7 — DFM and human approval
+## Gate 8 — DFM and human approval
 
 - [ ] Exact module footprint locked from physical sample.
 - [ ] Schematic ERC clean or exceptions approved.

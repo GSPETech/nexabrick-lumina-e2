@@ -1,23 +1,23 @@
 Ref,Category,Provisional part/class,Qty,Status,Selection criteria,Notes
-U1,MCU module,ESP32-WROOM-32E class,1,CANDIDATE,ESP32 dual-core module with known flash/antenna,Confirm GPIO16/32/34 availability
+U1,MCU module,ESP32-WROOM-32E class,1,CANDIDATE,ESP32 dual-core module with known flash/antenna,Confirm GPIO16/17/32/33/34 availability
 U2,Ethernet module,ProtoSupplies Ethernet Module W5500 or verified WIZ550io-compatible module,1,REQUIRED_VERIFY,Exact header order, supply topology, dimensions, physical sample required,Do not freeze footprint from reseller photo
-U3,Level shifter,74AHCT125 or 74AHCT245,1,CANDIDATE,3V3 input to 5V data output,Use two channels for LED data
+U3,Level shifter,74AHCT125 or 74AHCT245,1,CANDIDATE,3V3 input to 5V data output,Use three channels for LED data
 U4,Logic regulator,Wide-input buck to 3.3V >=1A,1,CANDIDATE,Input above 24V with transient margin,ESP32 + W5500 peak current and thermal headroom
 U5,PDM microphone,3V3 digital PDM mic,1,CANDIDATE,AudioReactive support,Exact MPN pending firmware test
 K1,Power relay/high-side switch,DC-rated LED rail switch,1,CANDIDATE,Verified DC derating at 5/12/24V and target current,AC-only rating is insufficient
 Q1,Driver,Logic MOSFET/transistor,1,CANDIDATE,Relay coil or high-side gate drive,Add flyback for coil relay
 F1,Input fuse,Replaceable fuse or fuse holder,1,CANDIDATE,PSU/trace/connector coordination,Do not copy 20A rating without test
-F2/F3,Output fuses,Per-output fuse holders,2,REQUIRED,Branch wire/strip protection,Place close to output source
+F2/F3/F4,Output fuses,Per-output fuse holders,3,REQUIRED,Branch wire/strip protection,Place close to output source
 D1,Reverse polarity,Power MOSFET or diode,1,CANDIDATE,Target current and voltage drop,Fault heating test required
 D2,Input TVS,TVS sized for max VIN,1,CANDIDATE,Standoff and surge capability,Select after PSU/transient profile
 C_ETH,Bulk capacitor,47-100uF low ESR,1,REQUIRED,W5500 supply transient buffering,Place near module power entry
 C_LOGIC,Decoupling,0.1uF/1uF/10uF capacitors,TBD,REQUIRED,ESP32/regulator/module decoupling,Place per datasheets
-R_DATA,LED data series,33-100 ohm resistors,2,CANDIDATE,Edge/ringing control,Near AHCT outputs
+R_DATA,LED data series,33-100 ohm resistors,3,CANDIDATE,Edge/ringing control,One per AHCT output
 R_CS,W5500 CS pull-up,10k 3V3 resistor,1,CANDIDATE,Defined deselected state,Verify module internal pull-up
 J1,USB-C,USB-C receptacle,1,CANDIDATE,Retention, CC pulldowns, VBUS ESD
 U6,USB-UART,USB-UART bridge or external UART header,1,CANDIDATE,Driver/recovery support,Exact bridge pending OS test
-J2/J3,LED output,3-pin high-current terminal,2,CANDIDATE,Voltage/current/wire gauge rating,Mark V+/DATA/GND
-J4,Power input,2-pin high-current terminal,1,CANDIDATE,Voltage/current rating and polarity key,Mark VIN/GND
-J5,DIY expansion,Protected GPIO header,1,CANDIDATE,GPIO13 and GND/3V3,No raw VIN
-J6,Function button,Tactile/panel switch,1,CANDIDATE,GPIO13 input,Long press behavior firmware-controlled
-TP*,Test points,VIN,3V3,GND,SPI,CS,INT,RST,DATA1,DATA2,TBD,REQUIRED,Accessible before enclosure installation
+J2/J3/J4,LED output,3-pin high-current terminal,3,CANDIDATE,Voltage/current/wire gauge rating,Mark V+/DATA/GND
+J5,Power input,2-pin high-current terminal,1,CANDIDATE,Voltage/current rating and polarity key,Mark VIN/GND
+J6,DIY expansion,Protected GPIO header,1,CANDIDATE,GPIO13 and GND/3V3,No raw VIN
+J7,Function button,Tactile/panel switch,1,CANDIDATE,GPIO13 input,Long press behavior firmware-controlled
+TP*,Test points,VIN,3V3,GND,SPI,CS,INT,RST,DATA1,DATA2,DATA3,TBD,REQUIRED,Accessible before enclosure installation
