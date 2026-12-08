@@ -1,0 +1,5 @@
+# KiCad transient files
+**/.history/
+**/*.bak
+**/*.lck
+**/*.kicad_prl

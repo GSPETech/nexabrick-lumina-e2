@@ -1,4 +1,3 @@
-# Validation Plan — RendrPixel IE-2
 # Validation Plan — Nexabrick Lumina-E2
 
 Status: planning only. Passing a test does not grant fabrication approval.
