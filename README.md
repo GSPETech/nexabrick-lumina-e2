@@ -53,6 +53,7 @@ Trade-off penting: **WLED stable upstream belum mendukung W5500 secara langsung.
 - `docs/SOURCES.md` — sumber primer dan batas evidence.
 - `docs/REFERENCE_WAVESHARE_RS485_WLED.md` — research comparison against Waveshare ESP32-S3-RS485-WLED.
 - `docs/PCB_DESIGN_BRIEF.md` — proposed ESP32/W5500/RS485/three-output PCB architecture.
+- `docs/PCB_CONNECTION_FLOW.md` — rendered Mermaid connection flow and selected component set.
 - `hardware/README.md` — status schematic/layout dan aturan hardware.
 
 ## Block diagram

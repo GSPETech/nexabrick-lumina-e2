@@ -74,6 +74,40 @@ Research captured: 2026-12-08.
     - https://github.com/waveshareteam/ESP32-S3-RS485-WLED
     - Evidence class: manufacturer documentation and source repository.
 
+## Selected component references
+
+16. **ESP32-WROOM-32E/32UE datasheet** — module ordering, flash variants, GPIO and RF requirements.
+    - https://documentation.espressif.com/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf
+    - Evidence class: silicon-vendor datasheet.
+
+17. **TI SN74AHCT125** — 4-channel 4.5–5.5 V TTL-compatible buffer for 3.3 V to 5 V LED data.
+    - https://www.ti.com/product/SN74AHCT125
+    - Evidence class: component manufacturer documentation.
+
+18. **Analog Devices ADM2587E** — 2.5 kV signal/power isolated RS485, ±15 kV ESD, 500 kbps class.
+    - https://www.analog.com/en/products/adm2587e.html
+    - Evidence class: component manufacturer documentation.
+
+19. **TI TPS55288** — wide-input buck-boost candidate for regulated 5 V logic across 5–24 V input.
+    - https://www.ti.com/product/TPS55288
+    - Evidence class: component manufacturer documentation.
+
+20. **TI TPS62162** — 3–17 V, 1 A buck candidate for the 3.3 V rail.
+    - https://www.ti.com/product/TPS62162
+    - Evidence class: component manufacturer documentation.
+
+21. **TI LM74610-Q1** — ideal-diode/reverse-polarity controller candidate up to 42 V.
+    - https://www.ti.com/product/LM74610-Q1
+    - Evidence class: component manufacturer documentation.
+
+22. **Silicon Labs CP2102N** — USB-to-UART recovery bridge candidate.
+    - https://www.silabs.com/documents/public/data-sheets/cp2102n-datasheet.pdf
+    - Evidence class: component manufacturer documentation.
+
+23. **SM712 RS485 TVS** — asymmetrical TVS protection candidate for A/B bus.
+    - https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/Datasheet_5F00_SM712_2D00_02HTG_5F00_Littelfuse.pdf
+    - Evidence class: component datasheet mirror; validate approved source before procurement.
+
 ## Evidence limits
 
 - ProtoSupplies exact module pin order and 5 V regulator topology are not sufficiently documented on the listing.
