@@ -88,23 +88,26 @@ Research captured: 2026-12-08.
     - https://www.analog.com/en/products/adm2587e.html
     - Evidence class: component manufacturer documentation.
 
-19. **TI TPS55288** — wide-input buck-boost candidate for regulated 5 V logic across 5–24 V input.
-    - https://www.ti.com/product/TPS55288
+19. **TI TPS63070** — 2–16 V buck-boost candidate for regulated 5 V logic across 5–12 V input.
+    - https://www.ti.com/product/TPS63070
     - Evidence class: component manufacturer documentation.
 
-20. **TI TPS62162** — 3–17 V, 1 A buck candidate for the 3.3 V rail.
-    - https://www.ti.com/product/TPS62162
+20. **Diodes AP63203** — 3.8–32 V, 2 A fixed 3.3 V buck candidate for the MCU/W5500/RS485 logic rail.
+    - https://www.diodes.com/datasheet/download/AP63200-AP63201-AP63203-AP63205.pdf
+    - Evidence class: component manufacturer datasheet.
+21. **TI LM2596** — 4.5–40 V, 3 A buck; 5 V fixed version is only suitable when input remains above its dropout requirement, not for universal 5 V input.
+    - https://www.ti.com/product/LM2596
     - Evidence class: component manufacturer documentation.
 
-21. **TI LM74610-Q1** — ideal-diode/reverse-polarity controller candidate up to 42 V.
+22. **TI LM74610-Q1** — ideal-diode/reverse-polarity controller candidate up to 42 V.
     - https://www.ti.com/product/LM74610-Q1
     - Evidence class: component manufacturer documentation.
 
-22. **Silicon Labs CP2102N** — USB-to-UART recovery bridge candidate.
+23. **Silicon Labs CP2102N** — USB-to-UART recovery bridge candidate.
     - https://www.silabs.com/documents/public/data-sheets/cp2102n-datasheet.pdf
     - Evidence class: component manufacturer documentation.
 
-23. **SM712 RS485 TVS** — asymmetrical TVS protection candidate for A/B bus.
+24. **SM712 RS485 TVS** — asymmetrical TVS protection candidate for A/B bus.
     - https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/Datasheet_5F00_SM712_2D00_02HTG_5F00_Littelfuse.pdf
     - Evidence class: component datasheet mirror; validate approved source before procurement.
 

@@ -32,7 +32,7 @@ Trade-off penting: **WLED stable upstream belum mendukung W5500 secara langsung.
 
 - ESP32-WROOM-32E class module
 - 3 output addressable LED
-- LED rail 5/12/24 V DC
+- LED rail 5/12 V DC; strip voltage must match VIN
 - Target 15 A total, 5 A/output after thermal/connector validation
 - 74AHCT-class 5 V data level shifter
 - ProtoSupplies/WIZ550io-style W5500 module
@@ -60,7 +60,7 @@ Trade-off penting: **WLED stable upstream belum mendukung W5500 secara langsung.
 
 ```mermaid
 flowchart LR
-    PSU[5/12/24 V DC] --> PROT[Input protection + fuse]
+    PSU[5/12 V DC] --> PROT[Input protection + fuse]
     PROT --> LEDBUS[LED power bus]
     LEDBUS --> F1[Output fuse 1]
     LEDBUS --> F2[Output fuse 2]

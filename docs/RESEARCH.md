@@ -128,13 +128,14 @@ WLED-MM mendukung configurable W5500 pins pada PR #320. Nilai final harus sama p
 ## 7. LED controller power path
 
 Produk acuan memiliki input 5/12/24 V, 15 A total, 10 A/channel. RendrPixel tidak boleh langsung mengklaim angka itu tanpa derating.
-Produk acuan memiliki input 5/12/24 V. Nexabrick Lumina-E2 menargetkan 5 A/output dan 15 A total; qualification awal dibatasi 8 A total.
+Produk acuan memiliki input 5/12/24 V. Nexabrick Lumina-E2 memakai input bersama 5/12 V; qualification awal dibatasi 8 A total.
 
 | LED rail | 5 A/output | 15 A total |
 |---:|---:|---:|
 | 5 V | 25 W | 75 W |
 | 12 V | 60 W | 180 W |
-| 24 V | 120 W | 360 W |
+
+Varian strip 24 V tidak dapat diberi daya dari input ini. WS2805/WS2814A yang dipilih harus varian 12 V; FW1935 24 V memerlukan revisi input atau suplai LED terpisah.
 
 Architecture:
 
@@ -142,9 +143,10 @@ VIN -> input fuse -> reverse polarity/TVS -> LED bus
                                         -> output fuse 1 -> LED1 V+
                                         -> output fuse 2 -> LED2 V+
                                         -> output fuse 3 -> LED3 V+
-VIN -> wide-input buck -> 3V3 logic rail
+VIN -> TPS63070 buck-boost -> 5V logic rail
+VIN -> AP63203 buck -> 3V3 logic rail
 
-Tambahkan level shifter 74AHCT125/245 karena ESP32 output 3.3 V tidak selalu cukup untuk data LED yang jauh atau strip 5/12/24 V.
+Tambahkan level shifter 74AHCT125/245 karena ESP32 output 3.3 V tidak selalu cukup untuk data LED yang jauh atau strip 5/12 V.
 
 Satu fuse input tidak cukup untuk melindungi kabel cabang. V1 memakai fuse per output. Fuse, connector, relay, PCB copper, dan PSU harus diderating bersama.
 

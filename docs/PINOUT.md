@@ -52,7 +52,7 @@ Place series resistor after AHCT buffer, before connector. Keep the connector si
 ## 4. Power nets
 
 ```text
-VIN_RAW        external 5/12/24 V
+VIN_RAW        external 5/12 V
 VIN_PROTECTED  after input fuse and reverse-polarity protection
 LED_BUS        protected LED rail
 LED_OUT1_V+    output fuse 1

@@ -89,11 +89,11 @@ Test independently:
 
 Use electronic loads or controlled LED loads.
 
-- [ ] 5 V rail target.
-- [ ] 12 V rail target.
-- [ ] 24 V rail target.
-- [ ] One output at target current.
-- [ ] Both outputs at combined target current.
+- [ ] 5 V LED input and shared LED bus target.
+- [ ] 12 V LED input and shared LED bus target.
+- [ ] 5 V logic rail stays regulated at both VIN values.
+- [ ] 3.3 V rail target.
+- [ ] Three outputs at combined target current.
 - [ ] Input fuse behavior.
 - [ ] Each output fuse behavior.
 - [ ] Terminal temperature.

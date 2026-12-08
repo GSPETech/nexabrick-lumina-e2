@@ -6,7 +6,7 @@ Three channels mean **three independent addressable LED DATA outputs**. This is 
 
 Target electrical envelope:
 
-- `VIN`: 5–24 V DC
+- `VIN`: 5–12 V DC
 - `LED_OUT1/2/3`: 5 A target each
 - `LED total`: 15 A target after qualification
 - initial thermal qualification: 8 A total
@@ -18,9 +18,9 @@ Target electrical envelope:
 
 ```mermaid
 flowchart TB
-    VIN[VIN 5-24V DC] --> F1[F1 input fuse 15A target]
+    VIN[VIN 5-12V DC] --> F1[F1 input fuse 15A target]
     F1 --> Q1[Q1 LM74610-Q1 + 60V N-MOS reverse polarity]
-    Q1 --> TVS[D1 SMBJ33A TVS + bulk capacitor]
+    Q1 --> TVS[D1 input TVS + bulk capacitor]
     TVS --> LEDBUS[LED_VBUS protected rail]
 
     LEDBUS --> F2[F2 output fuse 5A]
@@ -30,11 +30,11 @@ flowchart TB
     F3 --> J2[LED OUT2 V+]
     F4 --> J3[LED OUT3 V+]
 
-    LEDBUS --> U4[U4 TPS55288 buck-boost]
+    LEDBUS --> U4[U4 TPS63070 buck-boost]
     U4 --> V5[5V_LOGIC]
     V5 --> U3[U3 SN74AHCT125]
     V5 --> USB[USB-C + CP2102N]
-    V5 --> U5[U5 TPS62162 3V3 buck]
+    LEDBUS --> U5[U5 AP63203 3V3 buck]
     U5 --> V33[3V3_LOGIC]
 
     V33 --> U1[U1 ESP32-WROOM-32E-N8]
@@ -82,8 +82,8 @@ flowchart TB
 | RS485 bus | U6 | J5 | A/B/ISO_COM | SM712 TVS at connector |
 | RS485 termination | J5 | RTERM | 120 Ω | jumper-selectable, end node only |
 | USB recovery | J6 | U7 | USB D+/D− to CP2102N | UART0 TX/RX GPIO1/3 |
-| Logic power | U4 | U5 | `5V_LOGIC` | TPS55288 output, decoupled |
-| MCU power | U5 | U1/U6 | `+3V3_LOGIC` | TPS62162 output |
+| Logic power | U4 | U3/U7 | `5V_LOGIC` | TPS63070 output, decoupled |
+| MCU power | U5 | U1/U2/U6 | `+3V3_LOGIC` | AP63203 output from VIN |
 
 ## Selected component list
 
@@ -101,16 +101,15 @@ flowchart TB
 
 | Ref | Selected component/class | Qty | Notes |
 |---|---|---:|---|
-| U4 | **TI TPS55288RTE** | 1 | 5 V buck-boost; accepts 5–24 V design range with margin; follow TI layout/reference design |
-| U5 | **TI TPS62162DSGT** | 1 | 3.3 V, 1 A buck from 5 V logic rail |
+| U4 | **TI TPS63070RNMR** | 1 | 5 V buck-boost for regulated 5–12 V input; follow TI reference layout |
+| U5 | **Diodes AP63203** | 1 | 3.3 V, 2 A buck directly from regulated 5–12 V input |
 | Q1 | **TI LM74610-Q1** | 1 | Ideal reverse-polarity controller |
 | Q2 | **60 V low-RDS(on) N-MOSFET**, e.g. CSD18540Q5B class | 1 | External ideal-diode FET; verify thermal/availability |
 | F1 | **15 A mini-blade fuse + holder** | 1 | Input protection target; final value follows PSU and wiring |
 | F2/F3/F4 | **5 A mini-blade fuse + holders** | 3 | Protect each LED branch |
-| D1 | **SMBJ33A** | 1 | 24 V input TVS candidate; validate standoff against PSU transients |
-| C_IN | 220–470 µF, 35 V low-ESR electrolytic | 1 | Input transient/bulk energy |
-| C_5V | 100–220 µF, 10 V low-ESR | 1 | 5 V buck output bulk |
-| C_3V3 | 100 µF, 6.3 V low-ESR | 1 | ESP32/W5500 burst current support |
+| D1 | **SMBJ15A candidate** | 1 | 12 V input TVS; verify clamp against TPS63070 maximum input |
+| C_IN | 220–470 µF, 16 V low-ESR electrolytic | 1 | Input transient/bulk energy |
+| C_5V | 100–220 µF, 10 V low-ESR | 1 | 5 V buck-boost output bulk |
 | C_DEC | 100 nF + 1 µF per IC/module | several | Place at each power entry |
 
 ### RS485 protection and termination
@@ -142,8 +141,8 @@ flowchart TB
 | USB CC | 5.1 kΩ from CC1/CC2 to GND |
 | Status LEDs | 0603 LED + 1 kΩ resistor; power, Ethernet, RS485 TX/RX |
 | 3.3 V decoupling | 100 nF + 1 µF at ESP32/W5500/ADM2587E |
-| 5 V buck inductor | shielded inductor sized from TPS55288 calculation, >=10 A target path |
-| 3.3 V buck inductor | 2.2 µH class per TPS62162 reference design |
+| 5 V buck-boost inductor | shielded inductor sized from TPS63070 calculation, >=3 A switch/current margin |
+| 3.3 V buck inductor | 4.7 µH class per AP63203 reference design |
 
 ## Connection implementation order
 
@@ -160,7 +159,7 @@ flowchart TB
 
 ## Important non-final items
 
-- TPS55288 passive values must come from TI reference design/Webench; do not copy arbitrary inductor/compensation values.
+- TPS63070 passive values must come from TI reference design; do not copy arbitrary inductor/compensation values.
 - Exact fuse holder and terminal MPNs depend on enclosure and wire gauge.
 - ADM2587E bus bias and termination depend on RS485 topology.
 - W5500 module footprint must be measured from the actual ProtoSupplies unit.
