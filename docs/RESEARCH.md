@@ -236,3 +236,11 @@ Belum fabrication-ready. Yang belum terkunci:
 - WLED-MM source commit;
 - enclosure and thermal limits;
 - EMC/RF and safety approval.
+
+## 14. Waveshare ESP32-S3-RS485-WLED reference
+
+Waveshare's ESP32-S3-RS485-WLED is a useful industrial hardware reference, not an Ethernet replacement. It combines ESP32-S3-WROOM-1-N16R8 (16 MB Flash, 8 MB PSRAM), dual 5 V level-shifted LED data outputs, 5–24 V LED power, an 8 A documented LED-output limit, blade fuse, isolated RS485, 120 Ω termination selection, audio hardware, USB, and a DIN-rail enclosure.
+
+Nexabrick keeps W5500 for wired Ethernet. Adopted lessons: 5 V data shifting, per-output protection, DIN-rail mechanical direction, and isolated RS485 as a V2 candidate. Do not copy GPIO2/16 or an unverified schematic; Waveshare documents that no schematic is available and its WLED tutorial is still being updated.
+
+Initial Nexabrick qualification should start at 8 A total, then increase only after connector, fuse, copper, regulator, relay/high-side switch, and enclosure thermal evidence. Full comparison and roadmap are in `docs/REFERENCE_WAVESHARE_RS485_WLED.md`.

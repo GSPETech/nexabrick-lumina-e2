@@ -59,6 +59,21 @@ Research captured: 2026-12-08.
     - https://www.tinkered.ai/components/w5500-ethernet
     - Evidence class: secondary technical reference; verify against physical board.
 
+## Waveshare reference
+
+13. **Waveshare ESP32-S3-RS485-WLED product documentation** — ESP32-S3-WROOM-1-N16R8, dual LED outputs, 5 V level shifting, 5–24 V input, 8 A documented LED limit, isolated RS485, audio, USB, GPIO allocation, DIN-rail dimensions.
+    - https://docs.waveshare.com/ESP32-S3-RS485-WLED
+    - Evidence class: manufacturer documentation.
+
+14. **Waveshare ESP32-S3-RS485-WLED FAQ** — confirms no schematic is available for this model.
+    - https://docs.waveshare.com/ESP32-S3-RS485-WLED/FAQ
+    - Evidence class: manufacturer documentation.
+
+15. **Waveshare ESP32-S3-RS485-WLED resources** — official example repository and development resources.
+    - https://docs.waveshare.com/ESP32-S3-RS485-WLED/Resources-And-Documents
+    - https://github.com/waveshareteam/ESP32-S3-RS485-WLED
+    - Evidence class: manufacturer documentation and source repository.
+
 ## Evidence limits
 
 - ProtoSupplies exact module pin order and 5 V regulator topology are not sufficiently documented on the listing.

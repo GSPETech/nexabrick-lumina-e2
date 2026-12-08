@@ -52,6 +52,7 @@ Trade-off penting: **WLED stable upstream belum mendukung W5500 secara langsung.
 - `docs/FIRMWARE.md` — strategi WLED-MM/custom build.
 - `docs/VALIDATION_PLAN.md` — gate prototype dan acceptance tests.
 - `docs/SOURCES.md` — sumber primer dan batas evidence.
+- `docs/REFERENCE_WAVESHARE_RS485_WLED.md` — research comparison against Waveshare ESP32-S3-RS485-WLED.
 - `hardware/README.md` — status schematic/layout dan aturan hardware.
 
 ## Block diagram
